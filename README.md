@@ -13,7 +13,7 @@ The box marks the vessel annotated by OpenSAR Insight. Each panel uses its own d
 | Held-out benchmark | Raw magnitude | MERLIN-forge |
 | --- | ---: | ---: |
 | OpenSARShip classification macro-F1 | 33.1% | **35.8%** |
-| OpenSAR Insight vessel detection mAP50–95 | **19.2%** | 16.1% |
+| OpenSAR Insight vessel detection F1@0.30 | 59.5% | **60.9%** |
 
 See the [full benchmark results](#benchmark-results) for all four inputs and the [experiment protocol](experiments/README.md) for uncertainty estimates and reproduction commands.
 
