@@ -35,10 +35,18 @@ If your environment already has the GDAL Python bindings, install directly from 
 
 ## Quick start
 
-Render a sample and benchmark a folder of samples with the installed commands.
+After installation, run this from the repository root to reproduce the four-panel figure with the [included Sentinel-1 chip](examples/sentinel-1-vessel.npy).
 
 ```bash
-uv run --no-sync merlin-forge-viz --config config.yaml --input path/to/sample.npy --out out.png
+uv run --no-sync merlin-forge-viz \
+  --config examples/sentinel-1-vessel.yaml \
+  --input examples/sentinel-1-vessel.npy \
+  --out sentinel-1-vessel.png
+```
+
+To benchmark preprocessing on a folder of your own complex SAR samples, use a configuration with the appropriate MERLIN weights.
+
+```bash
 uv run --no-sync merlin-forge-bench --config config.yaml --input_dir path/to/dir --n 50
 ```
 

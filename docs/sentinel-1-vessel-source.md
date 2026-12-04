@@ -5,6 +5,7 @@ The figure uses a real Sentinel-1A VV single-look complex chip from the MIT-lice
 - Source image: `DB_OPENSAR_VD_3719_SLC_VV.tiff` from `val/val_patches.tar.zst`.
 - Source annotation: `DB_OPENSAR_VD_3719.xml` from `val/val_labels.tar.zst`. The VV chip is listed in the dataset's manually reviewed subset.
 - Crop: zero-based rows `130:386` and columns `0:256` of the source image, with no interpolation or rescaling. The cyan box comes from the source annotation. It is not a model prediction.
+- The [bundled NumPy array](../examples/sentinel-1-vessel.npy) stores the crop as a `(256, 256, 2)` little-endian signed 16-bit array in real, imaginary order. The source values are exactly representable in this format.
 
 The dataset card specifies MIT. The copyright and permission notice below are from the [upstream project license](https://github.com/ESA-PhiLab/OpenSARInsight/blob/192ded687391b536180af29d59c07ace9cb0344f/LICENSE).
 
