@@ -2,15 +2,20 @@
 
 MERLIN-forge converts a single complex SAR SLC stored as `.npy` (shape `[H, W, 2]`, real/imag) into a 3-channel amplitude representation for downstream detection models. MERLIN uses the complex SLC's real and imaginary components to produce a despeckled amplitude channel. The weak- and strong-scatter enhancement branches share the magnitude computed from the original SLC.
 
-![MERLIN-forge pipeline. Complex SAR feeds MERLIN directly, and raw amplitude feeds the weak- and strong-scatter enhancement branches.](docs/merlin-forge-pipeline.png)
-
-This work is inspired from channel enhancement and combination (Suo et al., 2024) using Merlin (Dalsasso et al., 2022) as the despeckler for distribution and ease of use purposes. 
+The channel design draws on Suo et al. (2024) and uses MERLIN (Dalsasso et al., 2022) for despeckling.
 
 ## A vessel in Sentinel-1 radar imagery
 
 ![Four views of the same Sentinel-1 vessel chip. A cyan box marks the vessel in the raw magnitude, MERLIN-despeckled amplitude, weak-scatter, and strong-scatter panels.](docs/sentinel-1-vessel.png)
 
 The box marks the vessel annotated by OpenSAR Insight. Each panel uses its own display contrast so the spatial patterns are visible. [Image source and license](docs/sentinel-1-vessel-source.md)
+
+| Held-out benchmark | Raw magnitude | MERLIN-forge |
+| --- | ---: | ---: |
+| OpenSARShip classification macro-F1 | 33.1% | **35.8%** |
+| OpenSAR Insight vessel detection mAP50–95 | **19.2%** | 16.1% |
+
+See the [full benchmark results](#benchmark-results) for all four inputs and the [experiment protocol](experiments/README.md) for uncertainty estimates and reproduction commands.
 
 ## Installation
 
@@ -50,6 +55,10 @@ To benchmark preprocessing on a folder of your own complex SAR samples, use a co
 uv run --no-sync merlin-forge-bench --config config.yaml --input_dir path/to/dir --n 50
 ```
 
+## Pipeline
+
+![MERLIN-forge pipeline. Complex SAR feeds MERLIN directly, and raw amplitude feeds the weak- and strong-scatter enhancement branches.](docs/merlin-forge-pipeline.png)
+
 ## Benchmark results
 
 We compared four three-channel inputs derived from the same complex SAR chips. The magnitude and MERLIN-only baselines repeat raw magnitude or MERLIN-despeckled amplitude across all three channels. The Gaussian control and MERLIN-forge share the same weak- and strong-scatter channels computed from raw magnitude. Their first channel uses Gaussian-smoothed magnitude or MERLIN-despeckled amplitude, respectively.
@@ -80,6 +89,6 @@ See the [experiment documentation](experiments/README.md) for the full protocol,
 
 ## References
 
-* **MERLIN Despeckling:** Y. Suo, Y. Wu, T. Miao, W. Diao, X. Sun and K. Fu, "Adaptive SAR Image Enhancement for Aircraft Detection via Speckle Suppression and Channel Combination," in IEEE Transactions on Geoscience and Remote Sensing, vol. 62, pp. 1-15, 2024, Art no. 5219415. DOI: 10.1109/TGRS.2024.3435881
-* **Channel Enhancement:** E. Dalsasso, L. Denis and F. Tupin, "As if by Magic: Self-Supervised Training of Deep Despeckling Networks with MERLIN," in IEEE Transactions on Geoscience and Remote Sensing, vol. 60, pp. 1-13, 2022, Art no. 5236213. DOI: 10.1109/TGRS.2021.3128621
+* **Channel enhancement.** Y. Suo, Y. Wu, T. Miao, W. Diao, X. Sun and K. Fu, "Adaptive SAR Image Enhancement for Aircraft Detection via Speckle Suppression and Channel Combination," IEEE Transactions on Geoscience and Remote Sensing, vol. 62, pp. 1–15, 2024. [DOI](https://doi.org/10.1109/TGRS.2024.3438560)
+* **MERLIN despeckling.** E. Dalsasso, L. Denis and F. Tupin, "As If by Magic: Self-Supervised Training of Deep Despeckling Networks With MERLIN," IEEE Transactions on Geoscience and Remote Sensing, vol. 60, pp. 1–13, 2022. [DOI](https://doi.org/10.1109/TGRS.2021.3128621)
 
