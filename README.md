@@ -6,6 +6,12 @@ MERLIN-forge converts a single complex SAR SLC stored as `.npy` (shape `[H, W, 2
 
 This work is inspired from channel enhancement and combination (Suo et al., 2024) using Merlin (Dalsasso et al., 2022) as the despeckler for distribution and ease of use purposes. 
 
+## A vessel in Sentinel-1 radar imagery
+
+![Four views of the same Sentinel-1 vessel chip. A cyan box marks the vessel in the raw magnitude, MERLIN-despeckled amplitude, weak-scatter, and strong-scatter panels.](docs/sentinel-1-vessel.png)
+
+The box marks the vessel annotated by OpenSAR Insight. Each panel uses its own display contrast so the spatial patterns are visible. [Image source and license](docs/sentinel-1-vessel-source.md)
+
 ## Installation
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and clone the repository. MERLIN-forge supports Python 3.10 and later. The setup below uses Python 3.11.

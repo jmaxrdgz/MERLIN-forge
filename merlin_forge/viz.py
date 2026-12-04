@@ -47,6 +47,7 @@ def main():
 
     try:
         import matplotlib.pyplot as plt
+        from matplotlib.patches import Rectangle
     except Exception as exc:
         raise RuntimeError("matplotlib is required for visualization") from exc
 
@@ -62,13 +63,10 @@ def main():
         weak_ch = y[..., 1]
         strong_ch = y[..., 2]
 
-    show_hist = cfg.get("viz", {}).get("show_hist", True)
-    if show_hist:
-        fig, axes = plt.subplots(2, 2, figsize=(10, 8))
-        ax_img = axes.flatten()
-    else:
-        fig, axes = plt.subplots(2, 2, figsize=(10, 8))
-        ax_img = axes.flatten()
+    viz_cfg = cfg["viz"]
+    show_hist = viz_cfg.get("show_hist", True)
+    fig, axes = plt.subplots(2, 2, figsize=(8, 8))
+    ax_img = axes.flatten()
 
     amp_img, amp_vmin, amp_vmax = _prep_display(amp, cfg, "Amplitude")
     merlin_img, merlin_vmin, merlin_vmax = _prep_display(merlin_ch, cfg, "MERLIN")
@@ -76,21 +74,33 @@ def main():
     strong_img, strong_vmin, strong_vmax = _prep_display(strong_ch, cfg, "Strong")
 
     ax_img[0].imshow(amp_img, cmap="gray", vmin=amp_vmin, vmax=amp_vmax)
-    ax_img[0].set_title("Amplitude")
+    ax_img[0].set_title("Raw magnitude")
     ax_img[1].imshow(merlin_img, cmap="gray", vmin=merlin_vmin, vmax=merlin_vmax)
-    ax_img[1].set_title("MERLIN")
+    ax_img[1].set_title("MERLIN-despeckled amplitude")
     ax_img[2].imshow(weak_img, cmap="gray", vmin=weak_vmin, vmax=weak_vmax)
-    ax_img[2].set_title("Weak")
+    ax_img[2].set_title("Weak-scatter enhancement")
     ax_img[3].imshow(strong_img, cmap="gray", vmin=strong_vmin, vmax=strong_vmax)
-    ax_img[3].set_title("Strong")
+    ax_img[3].set_title("Strong-scatter enhancement")
 
     for ax in ax_img:
         ax.axis("off")
 
+    if annotation := viz_cfg.get("annotation"):
+        left, top, right, bottom = annotation["box"]
+        for ax in ax_img:
+            ax.add_patch(Rectangle(
+                (left - 0.5, top - 0.5), right - left, bottom - top,
+                edgecolor="#64e8ff", facecolor="none", linewidth=1.5,
+            ))
+            ax.annotate(
+                annotation["label"], (left - 0.5, top - 0.5),
+                xytext=(0, 3), textcoords="offset points", color="#64e8ff",
+                fontsize=9, bbox={"facecolor": "#121820", "edgecolor": "none", "pad": 2},
+            )
+
     if show_hist:
         fig_hist, axh = plt.subplots(1, 1, figsize=(6, 4))
         amp_flat = _to_numpy(amp).ravel()
-        viz_cfg = cfg.get("viz", {})
         hist_clip = viz_cfg.get("hist_clip_percentiles", viz_cfg.get("clip_percentiles"))
         if hist_clip is not None:
             lo, hi = float(hist_clip[0]), float(hist_clip[1])

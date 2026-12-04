@@ -1,0 +1,19 @@
+merlin:
+  model_name: Sentinel-TOPS
+  patch_size: 256
+  stride_size: 254
+
+adaptive_quantization:
+  alpha_weak: 3
+  alpha_strong: 1.1
+  weak_mapping: {out_min: 0.0, out_split: 0.5, out_max: 1.0}
+  strong_mapping: {out_min: 0.0, out_split: 0.5, out_max: 1.0}
+
+viz:
+  show_hist: false
+  log_scale: true
+  clip_percentiles: [1.0, 99.9]
+  annotation:
+    # Zero-based pixel edges [left, top, right, bottom] in the cropped chip.
+    box: [101, 115, 140, 142]
+    label: Vessel
